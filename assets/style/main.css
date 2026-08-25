@@ -198,10 +198,236 @@ a {
     padding-top: 18px;
 
 }
-.lastetx2{
+
+.lastetx2 {
     color: var(--text-subcolor);
     font-size: 14px;
     font-weight: 700;
     padding-top: 18px;
     text-decoration: underline;
+}
+
+.fa-star {
+    position: absolute;
+    top: var(--star-top);
+    left: var(--star-left);
+    width: var(--star-size);
+    height: var(--star-size);
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+    animation: twinkle var(--star-duration) ease-in-out infinite;
+    animation-delay: var(--star-delay);
+    z-index: 1;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.15;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+.fa-sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 14px;
+    z-index: 9999;
+    animation: sparkle-fade 0.7s ease-out forwards;
+}
+
+@keyframes sparkle-fade {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -150%) scale(0.3) rotate(90deg);
+    }
+}
+
+.fa-plane {
+    position: fixed;
+    top: var(--plane-top);
+    left: -10vw;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--plane-size);
+    z-index: 3;
+    pointer-events: none;
+    animation: fly-across var(--plane-duration) linear forwards;
+}
+
+@keyframes fly-across {
+    0% {
+        transform: translateX(0) translateY(0) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateX(60vw) translateY(-20px) rotate(-10deg);
+    }
+
+    100% {
+        transform: translateX(120vw) translateY(0) rotate(-15deg);
+    }
+}
+
+.fa-plane.reverse {
+    left: auto;
+    right: -10vw;
+    animation-name: fly-across-reverse;
+}
+
+@keyframes fly-across-reverse {
+    0% {
+        transform: translateX(0) translateY(0) scaleX(-1) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateX(-60vw) translateY(-20px) scaleX(-1) rotate(-10deg);
+    }
+
+    100% {
+        transform: translateX(-120vw) translateY(0) scaleX(-1) rotate(-15deg);
+    }
+}
+
+#fa-portal {
+    position: fixed;
+    top: var(--portal-y, 50%);
+    left: var(--portal-x, 50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: conic-gradient(from 0deg,
+            #ff6ec7, #7873f5, #4ade80, #facc15, #ff6ec7);
+    filter: blur(2px);
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 0;
+    transition: transform 0.9s cubic-bezier(0.6, 0, 0.4, 1),
+        opacity 0.3s ease;
+}
+
+#fa-portal.open {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(45);
+    animation: portal-spin 1.4s linear infinite;
+}
+
+@keyframes portal-spin {
+    from {
+        filter: blur(2px) hue-rotate(0deg);
+    }
+
+    to {
+        filter: blur(2px) hue-rotate(360deg);
+    }
+}
+
+#fa-toast {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#fa-toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#fa-hint {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.input-group {
+    position: relative;
+    width: 265px;
+    margin-bottom: 22px;
+}
+
+.input-group .place {
+    margin: 0;
+}
+
+.floating-label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1;
+    display: flex;
+    pointer-events: none;
+    transition: top 0.25s ease, font-size 0.25s ease;
+}
+
+.floating-label .letter {
+    display: inline-block;
+    white-space: pre;
+}
+
+.floating-label.floated {
+    top: -10px;
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+.floating-label.floated .letter {
+    animation: letter-wave 0.5s ease;
+}
+
+@keyframes letter-wave {
+    0% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-7px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+#fa-fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10002;
+    pointer-events: none;
 }
