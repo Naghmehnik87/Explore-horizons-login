@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TravelWithUs</title>
+    <title>Travel With Us</title>
     <link rel="stylesheet" href="assets/style/main.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 <body>
 
     <div class="background">
-        <img src="assets/image/pexels-oskar-gross-1074333632-34328611.jpg" alt="" class="background-img">
+        <img src="assets/image/background.webp" alt="" class="background-img">
         <div>
             <span>
                 <p class="text1">TRAVEL
@@ -39,8 +39,14 @@
     </div>
 
     <div class="divform">
-        <label for="" class="email">Email </label><input type="text" email="emailaddress" class="place">
-        <label for="" class="pass">Password</label><input type="password" name="pass" class="place">
+        <div class="input-group">
+            <input type="text" id="email-input" class="place" autocomplete="off">
+            <label for="email-input" class="email floating-label">Email</label>
+        </div>
+        <div class="input-group">
+            <input type="password" id="pass-input" name="pass" class="place" autocomplete="off">
+            <label for="pass-input" class="pass floating-label">Password</label>
+        </div>
         <span class="forget">Forget password?</span>
         <button class="button">SIGN IN</button>
         <div class="orclass">
@@ -52,6 +58,7 @@
 <span class="lasttext">Are you new?<span class="lastetx2">create an account</span></span>
     </div>
 
+    <script src="assets/script/main.js"></script>
 
-
+</body>
 </html>
